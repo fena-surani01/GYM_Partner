@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, Check, Phone, Mail, MapPin, Clock, Star, Menu, X, Zap } from 'lucide-react'
+import { ArrowUpRight, Check, Phone, Mail, MapPin, Clock, Star, Menu, X, Zap, LogIn } from 'lucide-react'
 import { supabase, q } from '../lib/supabase'
 import { useApp } from '../lib/app'
 import { Icon } from '../components/icons'
@@ -132,6 +132,7 @@ export default function Landing() {
           {anchors.map((s) => <a key={s.key} href={`#${s.key}`} onClick={() => setMenu(false)}>{navLabel[s.key]}</a>)}
         </nav>
         <div className="row" style={{ gap: 10 }}>
+          <Link to={session ? '/' : '/login'} className="nav-login"><LogIn size={16} />{session ? 'My account' : 'Member login'}</Link>
           <a href="#join" className="acct">
             <span className="acct-ic"><Zap size={16} /></span>
             <span className="acct-txt"><small>{cta.highlight.replace(/\.$/, '') === 'on us' ? 'First session free' : 'Start today'}</small><b>Join now</b></span>

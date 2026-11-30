@@ -11,6 +11,7 @@ import MyAttendance from './pages/portal/MyAttendance'
 import MyInvoices from './pages/portal/MyInvoices'
 import MyNotifications from './pages/portal/MyNotifications'
 import MyProfile from './pages/portal/MyProfile'
+import MyDiet from './pages/portal/MyDiet'
 
 export default function PortalRoutes() {
   const g = (m, el) => <Guard m={m} portal="user">{el}</Guard>
@@ -25,6 +26,7 @@ export default function PortalRoutes() {
         <Route path="attendance" element={g('attendance', <MyAttendance />)} />
         <Route path="invoices" element={g('invoices', <MyInvoices />)} />
         <Route path="notifications" element={g('notifications', <MyNotifications />)} />
+        <Route path="diet" element={g('diet', <MyDiet />)} />
         <Route path="profile" element={g('profile', <MyProfile />)} />
         <Route path="none" element={<NotFound text="No sections are switched on for your account yet. Please contact the gym." />} />
         <Route path="*" element={<NotFound />} />

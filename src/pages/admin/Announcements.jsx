@@ -11,7 +11,7 @@ export default function Announcements() {
   const [rows, setRows] = useState(null)
   const [editing, setEditing] = useState(null)
   const load = useCallback(async () => {
-    try { setRows(await q(supabase.from('notifications').select('*').order('created_at', { ascending: false }))) } catch (e) { fail(e) }
+    try { setRows(await q(supabase.from('notifications').select('*').is('member_id', null).order('created_at', { ascending: false }))) } catch (e) { fail(e) }
   }, [fail])
   useEffect(() => { load() }, [load])
 

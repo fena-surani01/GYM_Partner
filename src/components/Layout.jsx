@@ -16,7 +16,7 @@ export const ModuleIcon = ({ name, size = 17 }) => <span className="nav-ic"><Ico
 // Dashboard opens from the logo; announcements from the bell. Neither repeats in the menu.
 const IN_TOPBAR = ['dashboard', 'notifications']
 // Menu section headings; items keep the order from the modules table.
-const SECTION = { reports: 'Overview', attendance: 'Overview', invoices: 'Business', plans: 'Business', staff: 'Business', members: 'Business' }
+const SECTION = { reports: 'Overview', attendance: 'Overview', invoices: 'Business', plans: 'Business', staff: 'Business', members: 'Business', diet: 'Business' }
 const sectionOf = (m) => SECTION[m.key] || 'Admin'
 
 function Sidebar({ show, onNavigate }) {
@@ -175,13 +175,28 @@ function CheckinsToday() {
   )
 }
 
+// Renewal alerts are worked out live, not stored, so "seen" is kept per browser.
+const SEEN_KEY = 'seen-renewals'
+const seenKey = (m) => `${m.id}:${m.end_date}`
+const readSeen = () => { try { return new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || '[]')) } catch { return new Set() } }
+
 function Notifications() {
   const { settings, canSee } = useApp()
   const nav = useNavigate()
   const [open, setOpen] = useState(false)
   const [rows, setRows] = useState([])
+  const [seen, setSeen] = useState(readSeen)
   const box = useRef(null)
   useClickAway(box, () => setOpen(false))
+  const unseen = rows.filter((m) => !seen.has(seenKey(m))).length
+  const toggle = () => {
+    if (!open) { // opening the bell marks today's renewals as seen; a new one (or a renewed date) counts again
+      const s = new Set(rows.map(seenKey))
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify([...s])) } catch { /* private mode: count just won't persist */ }
+      setSeen(s)
+    }
+    setOpen(!open)
+  }
 
   useEffect(() => {
     const today = isoDate()
@@ -193,8 +208,8 @@ function Notifications() {
 
   return (
     <div style={{ position: 'relative' }} ref={box}>
-      <button className="icon-btn" onClick={() => setOpen(!open)} aria-label="Notifications">
-        <Bell size={18} />{rows.length > 0 && <span className="dot">{rows.length}</span>}
+      <button className="icon-btn" onClick={toggle} aria-label="Notifications">
+        <Bell size={18} />{unseen > 0 && <span className="dot">{unseen}</span>}
       </button>
       {open && (
         <div className="dropdown right-al" style={{ right: 0 }}>

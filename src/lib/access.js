@@ -18,6 +18,7 @@ export const ADMIN_LINKS = {
   reports: [{ to: '/admin/reports/profit-loss', text: 'Profit & Loss' }],
   notifications: [{ to: '/admin/notifications', text: 'Announcements' }],
   staff: [{ to: '/admin/staff', text: 'Staff & Trainers' }],
+  diet: [{ to: '/admin/diet', text: 'Diet Plans' }],
   users: [{ to: '/admin/users', text: 'Users & Logins' }],
   settings: [{ to: '/admin/settings', text: 'Gym Settings' }, { to: '/admin/email', text: 'Email Settings' }],
 }
@@ -31,7 +32,7 @@ export const SETTINGS_TOOLS = [
 
 export const PORTAL_LINKS = {
   dashboard: '/portal/dashboard', plans: '/portal/plans', attendance: '/portal/attendance',
-  invoices: '/portal/invoices', notifications: '/portal/notifications', profile: '/portal/profile',
+  invoices: '/portal/invoices', diet: '/portal/diet', notifications: '/portal/notifications', profile: '/portal/profile',
 }
 
 const sorted = (modules) => [...modules].sort((a, b) => a.sort_order - b.sort_order)

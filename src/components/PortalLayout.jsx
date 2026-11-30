@@ -6,6 +6,7 @@ import { useApp } from '../lib/app'
 import { visibleModules, PORTAL_LINKS } from '../lib/access'
 import { isoDate, nowTime, fmtTime } from '../lib/calc'
 import { Icon } from './icons'
+import { useUnread } from '../lib/unread'
 import Logo from './Logo'
 import { UserMenu, Today } from './Layout'
 
@@ -58,6 +59,7 @@ export default function PortalLayout() {
   const { settings, modules, overrides, profile, canSee } = useApp()
   const [show, setShow] = useState(false)
   const mods = visibleModules(modules, overrides, 'user')
+  const unread = useUnread(profile.id, canSee('notifications', 'user'))
   return (
     <div className="shell portal">
       <aside className={`sidebar ${show ? 'show' : ''}`}>
@@ -66,6 +68,7 @@ export default function PortalLayout() {
           {mods.map((m) => (
             <NavLink key={m.key} to={PORTAL_LINKS[m.key]} onClick={() => setShow(false)} className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
               <span className="nav-ic"><Icon name={m.icon} size={17} /></span>{m.name}
+              {m.key === 'notifications' && unread > 0 && <span className="nav-count" aria-label={`${unread} unread`}>{unread > 99 ? '99+' : unread}</span>}
             </NavLink>
           ))}
         </nav>

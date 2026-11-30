@@ -516,8 +516,9 @@ a.list-row:hover { background: #fcfaf4; }
   .content { padding: 0; }
   .card { border: 0; }
   .print-only { display: block; }
-  body { background: #fff; }
+  html, body, #root, .shell, .main { background: #fff !important; }
 }
+@page { size: A4; margin: 10mm; }
 
 /* ---------- email settings ---------- */
 .email-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: start; }
@@ -967,3 +968,172 @@ html { scrollbar-color: var(--ink) var(--bg); }
 .site-nav.scrolled .nav-login { border-color: #4a6b5c; color: #f7f3ea; }
 .site-nav.scrolled .nav-login:hover { background: #f7f3ea; border-color: #f7f3ea; color: var(--ink); }
 @media (max-width: 560px) { .nav-login { padding: 0 12px; font-size: 12.5px; } .nav-login svg { display: none; } }
+
+/* =========================================================
+   Diet plans
+   ========================================================= */
+.avatar.xs { width: 22px; height: 22px; font-size: 9px; border-radius: 7px; }
+.avatar.xs img { border-radius: 7px; }
+.tone-ember { --tone: var(--ember); --tone-50: var(--ember-50); }
+.tone-volt { --tone: var(--volt-2); --tone-50: var(--volt-50); }
+.tone-green { --tone: var(--green); --tone-50: var(--green-50); }
+
+/* food-type mark (Indian veg / non-veg square) */
+.food-mark { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.food-mark i { width: 15px; height: 15px; border: 2px solid; border-radius: 3px; display: grid; place-items: center; background: #fff; flex: none; }
+.food-mark b { width: 7px; height: 7px; border-radius: 50%; }
+
+/* macro colours: protein ember, carbs brass, fat forest */
+.mp { background: var(--ember); } .mc { background: var(--volt); } .mf { background: var(--ink-3); }
+.macro-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: var(--surface-2); gap: 2px; }
+.macro-bar span { display: block; height: 100%; }
+
+/* template cards */
+.diet-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+.diet-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 12px; overflow: hidden; transition: transform .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s, border-color .25s; }
+.diet-card::before { content: ''; position: absolute; inset: 0 0 auto; height: 5px; background: var(--tone, var(--volt)); }
+.diet-card::after { content: ''; position: absolute; right: -40px; top: -40px; width: 130px; height: 130px; border-radius: 50%; background: var(--tone-50, var(--volt-50)); opacity: .7; pointer-events: none; }
+.diet-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(18, 41, 31, .12); border-color: var(--line-2); }
+.diet-card > * { position: relative; z-index: 1; }
+.dc-top { display: flex; align-items: center; justify-content: space-between; }
+.dc-goal { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--tone); background: var(--tone-50); padding: 4px 9px; border-radius: 7px; }
+.dc-name { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1.05; letter-spacing: .01em; }
+.dc-kcal { display: flex; align-items: baseline; gap: 6px; }
+.dc-kcal b { font-family: var(--display); font-weight: 400; font-size: 40px; line-height: 1; color: var(--ink); }
+.dc-kcal span { color: var(--muted); font-weight: 700; font-size: 12.5px; }
+.dc-macros { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--text); }
+.dc-macros span { display: inline-flex; align-items: center; gap: 5px; }
+.dc-macros i { width: 8px; height: 8px; border-radius: 50%; }
+.dc-macros em { font-style: normal; color: var(--faint); font-weight: 600; }
+.dc-meals { display: flex; flex-wrap: wrap; gap: 6px; }
+.dc-meals span { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.dc-foot { display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; border-top: 1px dashed var(--line-2); padding-top: 10px; }
+.dc-foot span { display: inline-flex; align-items: center; gap: 5px; }
+.dc-used { color: var(--green); }
+.dc-actions { display: flex; align-items: center; gap: 6px; }
+.diet-card.add { align-items: center; justify-content: center; text-align: center; min-height: 300px; border: 2px dashed var(--line-2); background: transparent; cursor: pointer; color: var(--muted); }
+.diet-card.add::before, .diet-card.add::after { display: none; }
+.diet-card.add b { color: var(--ink); font-size: 15px; }
+.diet-card.add:hover { border-color: var(--volt); color: var(--volt-2); }
+
+/* editor */
+.macro-inputs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+.meal-editor { display: grid; gap: 12px; }
+.me-meal { border: 1px solid var(--line); border-radius: 14px; padding: 12px; background: var(--paper); display: grid; gap: 8px; }
+.me-head, .me-item { display: flex; gap: 8px; align-items: center; }
+.me-item { padding-left: 128px; }
+.me-meal > .btn { justify-self: start; margin-left: 128px; }
+
+/* assign */
+.assign-plan { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 13px; background: var(--tone-50); border-left: 4px solid var(--tone); }
+.member-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.member-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 4px 3px 4px; border-radius: 99px; background: var(--ink); color: #f7f3ea; font-size: 12.5px; font-weight: 600; }
+.member-chip button { border: 0; background: rgba(255, 255, 255, .14); color: inherit; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; cursor: pointer; }
+.member-chip button:hover { background: var(--ember); }
+
+/* the diet sheet (portal, preview, print) */
+.diet-sheet { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+.ds-head { position: relative; background: var(--ink); color: #f7f3ea; padding: 26px 28px; display: grid; grid-template-columns: 1fr auto; gap: 18px 24px; overflow: hidden; }
+.ds-head::after { content: ''; position: absolute; right: -60px; bottom: -90px; width: 260px; height: 260px; border-radius: 50%; border: 36px solid var(--tone); opacity: .22; pointer-events: none; }
+.ds-brand { grid-column: 1 / -1; }
+.ds-kicker { font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--volt); }
+.ds-title h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(30px, 4vw, 44px); line-height: 1; color: #fff; margin: 6px 0 12px; letter-spacing: .01em; }
+.ds-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.ds-goal { background: var(--tone); color: #fff; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 8px; letter-spacing: .04em; text-transform: uppercase; }
+.ds-food { background: rgba(255, 255, 255, .1); padding: 4px 10px; border-radius: 8px; }
+.ds-food .food-mark { color: #f7f3ea; }
+.ds-meta { margin: 0; display: grid; gap: 10px; align-self: end; position: relative; z-index: 1; }
+.ds-meta dt { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #a9bab0; }
+.ds-meta dd { margin: 2px 0 0; font-weight: 700; color: #fff; }
+.ds-targets { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; padding: 20px 28px; background: var(--paper); border-bottom: 1px solid var(--line); align-items: center; }
+.ds-kcal { display: flex; align-items: baseline; gap: 6px; padding-right: 18px; border-right: 1px dashed var(--line-2); }
+.ds-kcal svg { color: var(--ember); align-self: center; }
+.ds-kcal b { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1; color: var(--ink); }
+.ds-kcal span { font-weight: 700; color: var(--muted); font-size: 12.5px; }
+.ds-macros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 14px; }
+.ds-macros .macro-bar { grid-column: 1 / -1; }
+.ds-macro { display: grid; grid-template-columns: auto 1fr; column-gap: 7px; align-items: center; }
+.ds-macro i { width: 9px; height: 9px; border-radius: 50%; grid-row: span 2; }
+.ds-macro span { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ds-macro b { font-size: 20px; color: var(--ink); font-weight: 800; }
+.ds-macro small { font-size: 12px; color: var(--muted); margin-left: 1px; }
+.ds-macro em { grid-column: 2; font-style: normal; font-size: 11.5px; color: var(--faint); font-weight: 700; }
+.ds-water { display: grid; grid-template-columns: auto auto; column-gap: 6px; align-items: baseline; padding-left: 18px; border-left: 1px dashed var(--line-2); }
+.ds-water svg { color: var(--blue); align-self: center; }
+.ds-water b { font-size: 20px; font-weight: 800; color: var(--ink); }
+.ds-water span { grid-column: 2; font-size: 12px; color: var(--muted); font-weight: 700; }
+.ds-glasses { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(8, 8px); gap: 3px; margin-top: 8px; }
+.ds-glasses i { height: 12px; border-radius: 2px 2px 4px 4px; background: linear-gradient(to top, #7fa6f0 65%, #dfe8fb 65%); }
+.ds-meals { padding: 22px 28px 8px; display: grid; }
+.ds-meal { display: grid; grid-template-columns: 92px 22px 1fr; align-items: start; }
+.ds-time { display: inline-flex; align-items: center; gap: 5px; justify-self: end; margin-top: 14px; font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.ds-time svg { color: var(--faint); }
+.ds-dot { position: relative; align-self: stretch; }
+.ds-dot::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; transform: translateX(-50%); background: var(--line); }
+.ds-meal:first-child .ds-dot::before { top: 18px; }
+.ds-meal:last-child .ds-dot::before { bottom: auto; height: 18px; }
+.ds-dot::after { content: ''; position: absolute; left: 50%; top: 13px; width: 12px; height: 12px; transform: translateX(-50%); border-radius: 50%; background: var(--surface); border: 3px solid var(--volt); }
+.ds-card { margin: 0 0 14px 6px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; background: var(--surface); transition: border-color .2s, box-shadow .2s; }
+.ds-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.ds-card h4 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 17px; letter-spacing: .03em; }
+.ds-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.ds-card li { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; }
+.ds-card li i { flex: 1; border-bottom: 1.5px dotted var(--line-2); transform: translateY(-3px); min-width: 16px; }
+.ds-card li b { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.ds-meal.next .ds-card { border-color: var(--volt); box-shadow: 0 0 0 3px var(--volt-50); }
+.ds-meal.next .ds-dot::after { background: var(--volt); box-shadow: 0 0 0 5px var(--volt-50); }
+.ds-meal.past { opacity: .55; }
+.ds-meal.past .ds-dot::after { background: var(--volt); }
+.ds-next { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--ink); color: var(--volt); padding: 3px 8px; border-radius: 6px; }
+.ds-note { display: flex; gap: 12px; margin: 0 28px 18px; padding: 14px 16px; border-radius: 14px; background: var(--surface-2); color: var(--text); }
+.ds-note svg { color: var(--volt-2); flex: none; margin-top: 2px; }
+.ds-note p { margin: 3px 0 0; line-height: 1.6; white-space: pre-line; }
+.ds-note.coach { margin-top: 18px; background: var(--ember-50); }
+.ds-note.coach svg { color: var(--ember); }
+.ds-foot { padding: 14px 28px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); background: var(--paper); text-align: center; }
+
+@media (max-width: 760px) {
+  .macro-inputs { grid-template-columns: repeat(2, 1fr); }
+  .me-item { padding-left: 0; }
+  .me-meal > .btn { margin-left: 0; }
+  .ds-head { grid-template-columns: 1fr; padding: 22px 18px; }
+  .ds-targets { grid-template-columns: 1fr; padding: 18px; }
+  .ds-kcal, .ds-water { border: 0; padding: 0; }
+  .ds-meals { padding: 18px 14px 4px; }
+  .ds-meal { grid-template-columns: 70px 18px 1fr; }
+  .ds-note { margin-left: 14px; margin-right: 14px; }
+}
+
+#print-root { display: none; }
+@media print {
+  body.print-sheet > :not(#print-root) { display: none !important; }
+  body.print-sheet #print-root { display: block; }
+  #print-root .diet-sheet { border: 0; border-radius: 0; }
+  .diet-sheet { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .ds-meal, .ds-note, .ds-targets { break-inside: avoid; }
+  /* an A4 page is narrower than the 760px phone breakpoint: keep the desktop layout on paper */
+  .ds-head { grid-template-columns: 1fr auto; padding: 22px 26px; }
+  .ds-targets { grid-template-columns: auto 1fr auto; padding: 16px 26px; }
+  .ds-kcal { border-right: 1px dashed var(--line-2); padding-right: 18px; }
+  .ds-water { border-left: 1px dashed var(--line-2); padding-left: 18px; }
+  .ds-meals { padding: 18px 26px 4px; }
+  .ds-meal { grid-template-columns: 92px 22px 1fr; }
+  .ds-note { margin-left: 26px; margin-right: 26px; margin-bottom: 12px; padding: 10px 14px; }
+  /* paper is the whole day: no faded "past" meals or "Up next" highlight, and tighter cards to fit one page */
+  .ds-meal.past { opacity: 1; }
+  .ds-meal.next .ds-card { box-shadow: none; border-color: var(--line); }
+  .ds-meal.next .ds-dot::after { box-shadow: none; background: var(--surface); }
+  .ds-next { display: none; }
+  .ds-card { padding: 8px 14px; margin-bottom: 8px; }
+  .ds-card-head { margin-bottom: 3px; }
+  .ds-card li { font-size: 12.5px; }
+  .ds-time { margin-top: 10px; }
+  .ds-dot::after { top: 10px; }
+  .ds-head { padding: 18px 24px; }
+  .ds-foot { padding: 10px 24px; }
+}
+.diet-card[role=button] { cursor: pointer; }
+.diet-card[role=button]:focus-visible { outline: 3px solid var(--volt); outline-offset: 2px; }
+
+/* unread count on a menu item */
+.nav-count { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: var(--ember); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; animation: pop .25s; }

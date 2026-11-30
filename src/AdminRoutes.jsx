@@ -22,6 +22,7 @@ import EmailSettings from './pages/admin/EmailSettings'
 import LandingEditor from './pages/admin/LandingEditor'
 import Announcements from './pages/admin/Announcements'
 import AuditLog from './pages/admin/AuditLog'
+import Diet from './pages/admin/Diet'
 
 export default function AdminRoutes() {
   const g = (m, el) => <Guard m={m} portal="admin">{el}</Guard>
@@ -41,6 +42,7 @@ export default function AdminRoutes() {
         <Route path="expenses" element={g('invoices', <Expenses />)} />
         <Route path="reports/profit-loss" element={g('reports', <ProfitLoss />)} />
         <Route path="notifications" element={g('notifications', <Announcements />)} />
+        <Route path="diet" element={g('diet', <Diet />)} />
         <Route path="staff" element={g('staff', <Staff />)} />
         <Route path="users" element={g('users', <Users />)} />
         <Route path="settings" element={g('settings', <Settings />)} />

@@ -58,7 +58,8 @@ export default function MemberProfile() {
           <div><div className="crumb">Member #{m.member_no}</div><h1>{m.full_name}</h1></div>
         </div>
         <div className="row wrap">
-          <a className="btn" href={wa} target="_blank" rel="noreferrer"><MessageCircle size={16} />WhatsApp</a>
+          {/* WhatsApp hidden for now; will be enabled later. */}
+          {/* <a className="btn" href={wa} target="_blank" rel="noreferrer"><MessageCircle size={16} />WhatsApp</a> */}
           <button className={`btn ${openVisit ? 'dark' : ''}`} onClick={doGate}>{openVisit ? <><LogOut size={16} />Check out</> : <><Fingerprint size={16} />Check in</>}</button>
           <button className="btn" onClick={() => setModal({ type: 'edit' })}><Pencil size={16} />Edit</button>
           <button className="btn primary" onClick={() => setModal({ type: 'sell' })}><CreditCard size={16} />{m.end_date ? 'Renew / Upgrade' : 'New membership'}</button>

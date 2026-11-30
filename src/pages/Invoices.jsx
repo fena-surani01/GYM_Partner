@@ -108,7 +108,7 @@ export default function Invoices() {
 
   const whatsapp = (i) => {
     const phone = i.phone.replace(/\D/g, '').replace(/^(\d{10})$/, '91$1')
-    const text = `Hi ${i.full_name}, your invoice #${i.invoice_no} from ${settings.gym_name}\n${i.description}\nTotal: ${inr(i.receivable)}\nPaid: ${inr(i.received)}\nBalance: ${inr(i.remaining)}\n${window.location.origin}/admin/invoices/${i.id}/print`
+    const text = `Hi ${i.full_name}, your invoice #${i.invoice_no} from ${settings.gym_name}\n${i.description}\nTotal: ${inr(i.receivable)}\nPaid: ${inr(i.received)}\nBalance: ${inr(i.remaining)}\n${window.location.origin}/portal/invoices/${i.id}/print`
     window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
   }
 
@@ -184,7 +184,8 @@ export default function Invoices() {
                   <td className="right" style={{ whiteSpace: 'nowrap' }}>
                     {i.status === 'pending' && <button className="act green" title="Approve" onClick={() => setStatusOf([i.id], 'approved')}><Check size={15} /></button>}
                     {Number(i.remaining) > 0 && i.status !== 'discontinued' && <button className="act green" title="Collect payment" onClick={() => setPaying(i)}><IndianRupee size={15} /></button>}
-                    <button className="act" title="Send on WhatsApp" onClick={() => whatsapp(i)}><MessageCircle size={15} /></button>
+                    {/* WhatsApp hidden for now; will be enabled later. */}
+                    {/* <button className="act" title="Send on WhatsApp" onClick={() => whatsapp(i)}><MessageCircle size={15} /></button> */}
                     <a className="act" title="Print / PDF" href={`/admin/invoices/${i.id}/print`} target="_blank" rel="noreferrer"><Printer size={15} /></a>
                     {i.status !== 'discontinued' && <button className="act red" title="Discontinue" onClick={() => setStatusOf([i.id], 'discontinued')}><Ban size={15} /></button>}
                   </td>

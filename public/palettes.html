@@ -1,0 +1,165 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour options</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:Manrope,sans-serif;background:#e9e9ec;color:#111;padding:28px}
+h1.page{font-family:Anton;font-weight:400;font-size:40px;margin:0 0 4px} .intro{margin:0 0 24px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));gap:24px}
+.opt{background:#fff;border-radius:18px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.opt-head{display:flex;gap:14px;align-items:center} .num{width:44px;height:44px;border-radius:12px;background:#111;color:#fff;display:grid;place-items:center;font-family:Anton;font-size:22px}
+.opt-head h2{margin:0;font-size:22px} .opt-head p{margin:2px 0 0;color:#666}
+.swatches{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap} .sw{flex:1;min-width:100px;font-size:12px} .sw i{display:block;height:44px;border-radius:10px;border:1px solid #0001;margin-bottom:6px} .sw b{display:block} .sw span{color:#777;font-family:monospace}
+.label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#888;margin:14px 0 8px}
+.app{display:flex;border-radius:14px;overflow:hidden;height:330px;border:1px solid #0001}
+aside{width:170px;padding:14px 10px;font-size:13px} .logo{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-family:Anton;font-size:14px;letter-spacing:.03em} .logo span{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px}
+.nav{padding:8px 10px;border-radius:9px;margin-bottom:3px;font-weight:700}
+main{flex:1;padding:12px 16px;overflow:hidden} .top{display:flex;gap:10px;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid}
+.search{flex:1;border:1px solid;border-radius:9px;padding:7px 10px;font-size:12px} .btn{padding:7px 12px;border-radius:9px;font-weight:800;font-size:12px;white-space:nowrap;display:inline-block}
+main h3{font-family:Anton;font-weight:400;font-size:20px;margin:12px 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .stat{border:1px solid transparent;border-radius:11px;padding:10px} .stat small{font-size:9.5px;font-weight:800;letter-spacing:.08em;display:block} .stat b{font-family:Anton;font-weight:400;font-size:22px}
+.table{margin-top:10px;border:1px solid;border-radius:11px;overflow:hidden;font-size:12px} .tr{display:grid;grid-template-columns:1.2fr 1fr .8fr;padding:7px 10px;border-top:1px solid} .th{font-size:9.5px;font-weight:800;letter-spacing:.1em;border:0}
+.pill{justify-self:start;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.hero{border-radius:14px;padding:22px;display:flex;gap:20px;align-items:center;justify-content:space-between;color:#fff}
+.hero small{font-size:11px;font-weight:800;letter-spacing:.08em} .hero h1{font-family:Anton;font-weight:400;font-size:36px;line-height:1;margin:10px 0 14px;max-width:340px} .hero h1 span{padding:0 6px}
+.row{display:flex;gap:8px} .ghost{border:1px solid #fff5;color:#fff}
+.plan{border-radius:14px;padding:14px;width:180px;font-size:12px;line-height:1.7} .plan b{display:block;font-family:Anton;font-weight:400;font-size:18px} .plan big{display:block;font-family:Anton;font-size:26px} .plan small{font-weight:800;letter-spacing:.08em;font-size:10px}
+</style></head><body>
+<h1 class="page">Pick a colour combination</h1>
+<p class="intro">Each option shows the admin portal and the website. Tell me the number you like (or mix: "sidebar of 2 with buttons of 4").</p>
+<div class="grid">
+<section class="opt">
+  <div class="opt-head"><span class="num">1</span><div><h2>Forest & Brass</h2><p>Premium, calm, members-club feel</p></div></div>
+  <div class="swatches"><div class="sw"><i style="background:#12291F"></i><b>Sidebar</b><span>#12291F</span></div><div class="sw"><i style="background:#F7F3EA"></i><b>Background</b><span>#F7F3EA</span></div><div class="sw"><i style="background:#C9A24B"></i><b>Buttons</b><span>#C9A24B</span></div><div class="sw"><i style="background:#C8613F"></i><b>Accent</b><span>#C8613F</span></div><div class="sw"><i style="background:#1C2420"></i><b>Text</b><span>#1C2420</span></div></div>
+  <div class="label">Admin portal</div>
+  <div class="app" style="background:#F7F3EA;color:#1C2420">
+    <aside style="background:#12291F;color:#B9C7BE">
+      <div class="logo"><span style="background:#C9A24B;color:#12291F">⚡</span><b style="color:#fff">MY FITNESS CLUB</b></div>
+      <div class="nav active" style="background:#C9A24B;color:#12291F">▦ Dashboard</div>
+      <div class="nav">👥 Members</div><div class="nav">💳 Plans</div><div class="nav">☝ Attendance</div><div class="nav">₹ Invoices</div><div class="nav">📊 Reports</div>
+    </aside>
+    <main>
+      <div class="top" style="border-color:#E6DFD0"><div class="search" style="background:#FFFFFF;border-color:#E6DFD0;color:#6B746E">🔍 Find a member…</div><div class="btn" style="background:#C9A24B;color:#12291F">+ Add member</div></div>
+      <h3>GOOD EVENING 👋</h3>
+      <div class="stats">
+        <div class="stat" style="background:#12291F;color:#fff"><small style="color:#B9C7BE">ACTIVE MEMBERS</small><b style="color:#C9A24B">2,372</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#E6DFD0"><small style="color:#6B746E">CHECK-INS TODAY</small><b>156</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#E6DFD0"><small style="color:#6B746E">PENDING DUES</small><b style="color:#C8613F">₹12,500</b></div>
+      </div>
+      <div class="table" style="background:#FFFFFF;border-color:#E6DFD0">
+        <div class="tr th" style="background:#EFE6D0;color:#1C2420"><span>MEMBER</span><span>PLAN</span><span>STATUS</span></div>
+        <div class="tr" style="border-color:#E6DFD0"><span>Raghav Jain</span><span>Gym 1 Year</span><span class="pill" style="background:#C8613F22;color:#C8613F">Active</span></div>
+        <div class="tr" style="border-color:#E6DFD0"><span>Nisha Jogi</span><span>Aerobics 3M</span><span class="pill" style="background:#F59E0B22;color:#B45309">Expiring</span></div>
+        <div class="tr" style="border-color:#E6DFD0"><span>Ved Gadhia</span><span>Table Tennis</span><span class="pill" style="background:#EF444422;color:#B91C1C">Expired</span></div>
+      </div>
+    </main>
+  </div>
+  <div class="label">Website</div>
+  <div class="hero" style="background:#12291F">
+    <div><small style="color:#B9C7BE">● OPEN DAILY · 5 AM – 11 PM</small>
+    <h1>BUILT FOR THE ONES WHO <span style="background:#C9A24B;color:#12291F">SHOW UP.</span></h1>
+    <div class="row"><span class="btn" style="background:#C9A24B;color:#12291F">See plans ↗</span><span class="btn ghost">Member login</span></div></div>
+    <div class="plan" style="background:#FFFFFF;color:#1C2420"><small style="color:#C8613F">MOST POPULAR</small><b>GYM 1 YEAR</b><big>₹15,000</big><span style="color:#6B746E">✓ Full floor access<br>✓ Locker room<br>✓ Free assessment</span></div>
+  </div>
+</section>
+<section class="opt">
+  <div class="opt-head"><span class="num">2</span><div><h2>Midnight & Electric</h2><p>Clean, sporty, modern-tech feel</p></div></div>
+  <div class="swatches"><div class="sw"><i style="background:#0E1A33"></i><b>Sidebar</b><span>#0E1A33</span></div><div class="sw"><i style="background:#F4F7FC"></i><b>Background</b><span>#F4F7FC</span></div><div class="sw"><i style="background:#2F6BFF"></i><b>Buttons</b><span>#2F6BFF</span></div><div class="sw"><i style="background:#22C99A"></i><b>Accent</b><span>#22C99A</span></div><div class="sw"><i style="background:#101828"></i><b>Text</b><span>#101828</span></div></div>
+  <div class="label">Admin portal</div>
+  <div class="app" style="background:#F4F7FC;color:#101828">
+    <aside style="background:#0E1A33;color:#AFBBD3">
+      <div class="logo"><span style="background:#2F6BFF;color:#FFFFFF">⚡</span><b style="color:#fff">MY FITNESS CLUB</b></div>
+      <div class="nav active" style="background:#2F6BFF;color:#FFFFFF">▦ Dashboard</div>
+      <div class="nav">👥 Members</div><div class="nav">💳 Plans</div><div class="nav">☝ Attendance</div><div class="nav">₹ Invoices</div><div class="nav">📊 Reports</div>
+    </aside>
+    <main>
+      <div class="top" style="border-color:#E3E8F2"><div class="search" style="background:#FFFFFF;border-color:#E3E8F2;color:#667085">🔍 Find a member…</div><div class="btn" style="background:#2F6BFF;color:#FFFFFF">+ Add member</div></div>
+      <h3>GOOD EVENING 👋</h3>
+      <div class="stats">
+        <div class="stat" style="background:#0E1A33;color:#fff"><small style="color:#AFBBD3">ACTIVE MEMBERS</small><b style="color:#2F6BFF">2,372</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#E3E8F2"><small style="color:#667085">CHECK-INS TODAY</small><b>156</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#E3E8F2"><small style="color:#667085">PENDING DUES</small><b style="color:#22C99A">₹12,500</b></div>
+      </div>
+      <div class="table" style="background:#FFFFFF;border-color:#E3E8F2">
+        <div class="tr th" style="background:#E6EEFF;color:#101828"><span>MEMBER</span><span>PLAN</span><span>STATUS</span></div>
+        <div class="tr" style="border-color:#E3E8F2"><span>Raghav Jain</span><span>Gym 1 Year</span><span class="pill" style="background:#22C99A22;color:#22C99A">Active</span></div>
+        <div class="tr" style="border-color:#E3E8F2"><span>Nisha Jogi</span><span>Aerobics 3M</span><span class="pill" style="background:#F59E0B22;color:#B45309">Expiring</span></div>
+        <div class="tr" style="border-color:#E3E8F2"><span>Ved Gadhia</span><span>Table Tennis</span><span class="pill" style="background:#EF444422;color:#B91C1C">Expired</span></div>
+      </div>
+    </main>
+  </div>
+  <div class="label">Website</div>
+  <div class="hero" style="background:#0E1A33">
+    <div><small style="color:#AFBBD3">● OPEN DAILY · 5 AM – 11 PM</small>
+    <h1>BUILT FOR THE ONES WHO <span style="background:#2F6BFF;color:#FFFFFF">SHOW UP.</span></h1>
+    <div class="row"><span class="btn" style="background:#2F6BFF;color:#FFFFFF">See plans ↗</span><span class="btn ghost">Member login</span></div></div>
+    <div class="plan" style="background:#FFFFFF;color:#101828"><small style="color:#22C99A">MOST POPULAR</small><b>GYM 1 YEAR</b><big>₹15,000</big><span style="color:#667085">✓ Full floor access<br>✓ Locker room<br>✓ Free assessment</span></div>
+  </div>
+</section>
+<section class="opt">
+  <div class="opt-head"><span class="num">3</span><div><h2>Plum & Peach</h2><p>Warm boutique-studio feel</p></div></div>
+  <div class="swatches"><div class="sw"><i style="background:#2B1838"></i><b>Sidebar</b><span>#2B1838</span></div><div class="sw"><i style="background:#FBF6F3"></i><b>Background</b><span>#FBF6F3</span></div><div class="sw"><i style="background:#FF7A59"></i><b>Buttons</b><span>#FF7A59</span></div><div class="sw"><i style="background:#E2B04A"></i><b>Accent</b><span>#E2B04A</span></div><div class="sw"><i style="background:#24162E"></i><b>Text</b><span>#24162E</span></div></div>
+  <div class="label">Admin portal</div>
+  <div class="app" style="background:#FBF6F3;color:#24162E">
+    <aside style="background:#2B1838;color:#CDBBD8">
+      <div class="logo"><span style="background:#FF7A59;color:#FFFFFF">⚡</span><b style="color:#fff">MY FITNESS CLUB</b></div>
+      <div class="nav active" style="background:#FF7A59;color:#FFFFFF">▦ Dashboard</div>
+      <div class="nav">👥 Members</div><div class="nav">💳 Plans</div><div class="nav">☝ Attendance</div><div class="nav">₹ Invoices</div><div class="nav">📊 Reports</div>
+    </aside>
+    <main>
+      <div class="top" style="border-color:#EFE3DE"><div class="search" style="background:#FFFFFF;border-color:#EFE3DE;color:#7A6B80">🔍 Find a member…</div><div class="btn" style="background:#FF7A59;color:#FFFFFF">+ Add member</div></div>
+      <h3>GOOD EVENING 👋</h3>
+      <div class="stats">
+        <div class="stat" style="background:#2B1838;color:#fff"><small style="color:#CDBBD8">ACTIVE MEMBERS</small><b style="color:#FF7A59">2,372</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#EFE3DE"><small style="color:#7A6B80">CHECK-INS TODAY</small><b>156</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#EFE3DE"><small style="color:#7A6B80">PENDING DUES</small><b style="color:#E2B04A">₹12,500</b></div>
+      </div>
+      <div class="table" style="background:#FFFFFF;border-color:#EFE3DE">
+        <div class="tr th" style="background:#FFE6DE;color:#24162E"><span>MEMBER</span><span>PLAN</span><span>STATUS</span></div>
+        <div class="tr" style="border-color:#EFE3DE"><span>Raghav Jain</span><span>Gym 1 Year</span><span class="pill" style="background:#E2B04A22;color:#E2B04A">Active</span></div>
+        <div class="tr" style="border-color:#EFE3DE"><span>Nisha Jogi</span><span>Aerobics 3M</span><span class="pill" style="background:#F59E0B22;color:#B45309">Expiring</span></div>
+        <div class="tr" style="border-color:#EFE3DE"><span>Ved Gadhia</span><span>Table Tennis</span><span class="pill" style="background:#EF444422;color:#B91C1C">Expired</span></div>
+      </div>
+    </main>
+  </div>
+  <div class="label">Website</div>
+  <div class="hero" style="background:#2B1838">
+    <div><small style="color:#CDBBD8">● OPEN DAILY · 5 AM – 11 PM</small>
+    <h1>BUILT FOR THE ONES WHO <span style="background:#FF7A59;color:#FFFFFF">SHOW UP.</span></h1>
+    <div class="row"><span class="btn" style="background:#FF7A59;color:#FFFFFF">See plans ↗</span><span class="btn ghost">Member login</span></div></div>
+    <div class="plan" style="background:#FFFFFF;color:#24162E"><small style="color:#E2B04A">MOST POPULAR</small><b>GYM 1 YEAR</b><big>₹15,000</big><span style="color:#7A6B80">✓ Full floor access<br>✓ Locker room<br>✓ Free assessment</span></div>
+  </div>
+</section>
+<section class="opt">
+  <div class="opt-head"><span class="num">4</span><div><h2>Graphite & Orange</h2><p>Classic athletic-brand feel</p></div></div>
+  <div class="swatches"><div class="sw"><i style="background:#1B1D22"></i><b>Sidebar</b><span>#1B1D22</span></div><div class="sw"><i style="background:#F3F4F6"></i><b>Background</b><span>#F3F4F6</span></div><div class="sw"><i style="background:#FF6A13"></i><b>Buttons</b><span>#FF6A13</span></div><div class="sw"><i style="background:#14B8A6"></i><b>Accent</b><span>#14B8A6</span></div><div class="sw"><i style="background:#111318"></i><b>Text</b><span>#111318</span></div></div>
+  <div class="label">Admin portal</div>
+  <div class="app" style="background:#F3F4F6;color:#111318">
+    <aside style="background:#1B1D22;color:#B4B8C0">
+      <div class="logo"><span style="background:#FF6A13;color:#FFFFFF">⚡</span><b style="color:#fff">MY FITNESS CLUB</b></div>
+      <div class="nav active" style="background:#FF6A13;color:#FFFFFF">▦ Dashboard</div>
+      <div class="nav">👥 Members</div><div class="nav">💳 Plans</div><div class="nav">☝ Attendance</div><div class="nav">₹ Invoices</div><div class="nav">📊 Reports</div>
+    </aside>
+    <main>
+      <div class="top" style="border-color:#E5E7EB"><div class="search" style="background:#FFFFFF;border-color:#E5E7EB;color:#6B7280">🔍 Find a member…</div><div class="btn" style="background:#FF6A13;color:#FFFFFF">+ Add member</div></div>
+      <h3>GOOD EVENING 👋</h3>
+      <div class="stats">
+        <div class="stat" style="background:#1B1D22;color:#fff"><small style="color:#B4B8C0">ACTIVE MEMBERS</small><b style="color:#FF6A13">2,372</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#E5E7EB"><small style="color:#6B7280">CHECK-INS TODAY</small><b>156</b></div>
+        <div class="stat" style="background:#FFFFFF;border-color:#E5E7EB"><small style="color:#6B7280">PENDING DUES</small><b style="color:#14B8A6">₹12,500</b></div>
+      </div>
+      <div class="table" style="background:#FFFFFF;border-color:#E5E7EB">
+        <div class="tr th" style="background:#FFE9DC;color:#111318"><span>MEMBER</span><span>PLAN</span><span>STATUS</span></div>
+        <div class="tr" style="border-color:#E5E7EB"><span>Raghav Jain</span><span>Gym 1 Year</span><span class="pill" style="background:#14B8A622;color:#14B8A6">Active</span></div>
+        <div class="tr" style="border-color:#E5E7EB"><span>Nisha Jogi</span><span>Aerobics 3M</span><span class="pill" style="background:#F59E0B22;color:#B45309">Expiring</span></div>
+        <div class="tr" style="border-color:#E5E7EB"><span>Ved Gadhia</span><span>Table Tennis</span><span class="pill" style="background:#EF444422;color:#B91C1C">Expired</span></div>
+      </div>
+    </main>
+  </div>
+  <div class="label">Website</div>
+  <div class="hero" style="background:#1B1D22">
+    <div><small style="color:#B4B8C0">● OPEN DAILY · 5 AM – 11 PM</small>
+    <h1>BUILT FOR THE ONES WHO <span style="background:#FF6A13;color:#FFFFFF">SHOW UP.</span></h1>
+    <div class="row"><span class="btn" style="background:#FF6A13;color:#FFFFFF">See plans ↗</span><span class="btn ghost">Member login</span></div></div>
+    <div class="plan" style="background:#FFFFFF;color:#111318"><small style="color:#14B8A6">MOST POPULAR</small><b>GYM 1 YEAR</b><big>₹15,000</big><span style="color:#6B7280">✓ Full floor access<br>✓ Locker room<br>✓ Free assessment</span></div>
+  </div>
+</section></div></body></html>

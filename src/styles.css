@@ -858,7 +858,7 @@ html { scrollbar-color: var(--ink) var(--bg); }
   max-width: none; margin: 0; border-radius: 4px 4px 0 0; padding-bottom: calc(clamp(32px, 5vw, 56px) + 14px);
   background: linear-gradient(115deg, #c9a24b 0%, #ddb85e 42%, #d98a4e 72%, #c8613f 100%);
   box-shadow: 0 30px 60px rgba(0, 0, 0, .3); transform-origin: 50% 0; will-change: transform;
-  clip-path: inset(100% 0 0 0); transition: clip-path 1.6s cubic-bezier(.65, 0, .35, 1) .15s, box-shadow 1.4s;
+  clip-path: inset(0 0 100% 0); transition: clip-path 1.6s cubic-bezier(.65, 0, .35, 1) .15s, box-shadow 1.4s;
   -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 13px) no-repeat, radial-gradient(13px at 13px 0, #000 98%, transparent 100%) 0 100% / 26px 13px repeat-x;
           mask: linear-gradient(#000 0 0) top / 100% calc(100% - 13px) no-repeat, radial-gradient(13px at 13px 0, #000 98%, transparent 100%) 0 100% / 26px 13px repeat-x;
 }
@@ -870,7 +870,7 @@ html { scrollbar-color: var(--ink) var(--bg); }
   background-size: 500px 100%, 100% 260px; }
 .poster-roll .foot-cta::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 14px, rgba(18, 41, 31, .05) 14px 28px); pointer-events: none; }
 .poster-roll .foot-cta > * { position: relative; z-index: 1; }
-.poster-roll.open .foot-cta { clip-path: inset(-60px -60px -60px -60px); animation: cloth-wave 9s ease-in-out 1.8s infinite; }
+.poster-roll.open .foot-cta { clip-path: inset(-60px -60px -60px -60px); animation: cloth-wave 9s ease-in-out -2s infinite; } /* negative delay: already mid-wave as it unrolls */
 .poster-roll.open .foot-cta::after { animation: fold-drift 8s linear infinite; }
 /* whole banner (rod included) adds a diagonal / cross sway that only grows with the wind */
 .poster-roll.open { animation: cross-sway 5.5s ease-in-out infinite; }
@@ -888,18 +888,15 @@ html { scrollbar-color: var(--ink) var(--bg); }
   75% { transform: rotate(calc((var(--amp) - 1) * -.8deg)) translateY(calc((var(--amp) - 1) * -6px)); }
 }
 @keyframes fold-drift { to { background-position: 500px 0, 0 260px; } }
-/* rod rides up with the reveal, then stays on top */
-.rail { position: absolute; top: calc(100% - 18px); left: -26px; right: -26px; height: 18px; border-radius: 9px; z-index: 4;
-  background: linear-gradient(180deg, #6e5419, #ecd38d 40%, #c9a24b 60%, #6e5419); box-shadow: 0 6px 14px rgba(0, 0, 0, .45);
-  transition: top 1.6s cubic-bezier(.65, 0, .35, 1) .15s; }
+/* rod is fixed on top; the cloth unrolls down from it */
+.rail { position: absolute; top: 4px; left: -26px; right: -26px; height: 18px; border-radius: 9px; z-index: 4;
+  background: linear-gradient(180deg, #6e5419, #ecd38d 40%, #c9a24b 60%, #6e5419); box-shadow: 0 6px 14px rgba(0, 0, 0, .45); }
 .rail::before, .rail::after { content: ''; position: absolute; top: -6px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, #f6e3a8, #8a6a24 72%); box-shadow: 0 4px 10px rgba(0, 0, 0, .45); }
 .rail::before { left: -12px; }
 .rail::after { right: -12px; }
-.poster-roll.open .rail { top: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .poster-roll .foot-cta, .poster-roll.open .foot-cta { clip-path: none; transition: none; animation: none; }
   .poster-roll .foot-cta::after, .poster-roll.open { animation: none; }
-  .rail { top: 4px; transition: none; }
 }
 @media (max-width: 760px) { .rail { left: -8px; right: -8px; } }
 
